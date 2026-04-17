@@ -15,4 +15,10 @@ now run migrations:
 bun run cache::migrations
 ```
 
-All setup now, you should be good to start developing. For more documentation refer to this wiki.
+All setup now, you should be good to start developing. For more documentation refer to this page.
+
+# Cachix
+## General Cachix information
+We are developing a cachix-compliant cache, this means that we are aiming to make it possible that every user only needs to complete basic cachix setup to start using the cache (this also eliminates the need to develop a push-client).
+
+Every cachix route (except for the deploy endpoint, see below for information on that) is located in the `routes/api/v1/cache` directory
