@@ -15,7 +15,7 @@ now run migrations:
 bun run cache::migrations
 ```
 
-All setup now, you should be good to start developing. For more documentation refer to this page.
+All setup now, you should be good to start developing.
 
 ## General Dev Information
 The Cache is written in Typescript using Express.js, our Linter is Biome.js The files live in `/cache`
@@ -32,6 +32,56 @@ We follow these route structures:
 - `routes/[tenant]`: Every Route required for nix cache fetching, i.e every route the `nix build` processes use to fetch derivations live here
 - `api/v1/cache`: Every Route for Cachix uploads, any route in this directory follows the api standards set forward by the cachix team. These may not always be documented, so the responses and behaviours are documented later down in this document
 - `api/v1/iglu`: Every Route the Iglu Developers invent on their own, such as the upload endpoint for derivations and Rest-API routes for interacting with the cache programatically
+## Configuration Parameters
+The iglu cache configuration is written in TOML. It follows a schema defined at `cache/helpers/load_config.ts`.
+This is what the different paramaters actually do:
+### [database]
+Configuration values referring to the database only
+
+|Key|Values|Description|
+|---|------|-----------|
+|`database_type`|`sqlite`|Sets the type of the database to use. At the moment it only supports `sqlite` but we plan to support `postgres` and `surrealdb` at some point before v1.0.0|
+|`database_file_location`|`<path>`|Required if database_type = sqlite, sets the path of the database file|
+
+### [logger]
+Configuration values referring to the logger only
+|Key|Values|Description|
+|---|------|-----------|
+|`logging_format`|`pretty`\|`json`| Sets the output format of the logger, pretty is probably better for developing while json may be preferred in production environments |
+|`logging_prefix`|`<string>`|Sets a prefix before the cache logging outputs, this may be preferrable to set depending on how many iglu products are running simultaneously|
+|`logging_prefix_color`|`<string>`|Respected only if logging_format = pretty, changes the color of the prefix tag set using logging_prefix|
+|`log_level`|`debug`\|`info`\|`warn`\|`error`| Filters log output depending on what level you set, `debug` can get pretty chatty after a while so use with caution :)|
+
+### [server]
+General Server configuration, anything that's not hyper specific can go here
+|Key|Values|Description|
+|---|------|-----------|
+|`hostname`|`<url>`| The base url of the cache |
+|`hashing_secret`|`<an_string>`| This is the secret used to hash api keys in the database |
+
+### [storage]
+Config values referring to storage and how derivations are stored
+|Key|Values|Description|
+|---|------|-----------|
+|`storage_type`|`fs`|Only supports filesystem at the moment, we plan to also support `s3` at some point, however no one currently contributing to the project has ever developed for `s3` so don't plan on it being implemented quickly|
+|`binary_storage_directory`|`<string>`| The directory where iglu should store binaries, required if storage_type = fs
+
+### [tenants]
+|Key|Values|Description|
+|---|------|-----------|
+|`create_tenants_from_config`|`<boolean>`|Wether or not iglu should create tenants from the config file, if this is set to true, any tenants defined under tenants.definitions will get created or overriden during startup| 
+
+### [tenants.definitions]
+Any caches that should be created during startup
+|Key|Values|Description|
+|---|------|-----------|
+|`github_username`|`<string>`|A github username, as far as we know this does not have any influence on how the cachix client behaves but we allow it to be set for api compatibility|
+|`is_public`|`<boolean>`|If this is set to true, any client from any IP is allowed to access derivations or push (provided they have a valid api key set) to the cache. If this is set to false, none are allowed|
+|`name`|`<string>`|The name of the cache, must be unique|
+|`preferred_compression_method`|`zstd`\|`xz`|The preferred compression method that the cachix client will use to push to the cache|
+|`priority`|`<integer>`|The priority of this cache, caches with lower priority get hit first by `nix build`|
+|`api_key_id`|`<string>`\|`generated`|If set to generated, will generate a new API Key on cache creation, if set to an actual API Key, that api key is connected to the cache on creation|
+|`ttl`|`<string>s`\|`<string>m`\|`<string>h`\|`<string>d`\|`<string>w`|Sets how long a derivation is valid in the cache, after that amount of time the derivation is considered to be "stale" and no longer server / removed on hit. The stale derivations get cleaned out on cache startup as well|
 
 # Cachix
 ## General Cachix information
