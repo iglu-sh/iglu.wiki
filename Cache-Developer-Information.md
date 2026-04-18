@@ -128,7 +128,7 @@ The cachix client requires the following routes to be available on our cache:
 - `api/v1/cache/[tenant]/multipart-nar/[uid]`
 - `api/v1/cache/[tenant]/multipart-nar/[uid]/complete`
 
-All of these routes need to be responsing correctly. The flow in which the cachix client hits these routes is as follows:
+All of these routes need to be responding correctly. The flow in which the cachix client hits these routes is as follows:
 1. `api/v1/cache/[tenant]` - This fetches the basic cache information that the cachix client needs for uploading
 2. `api/v1/cache/[tenant]/narinfo` - The cachix client asks the server which of the derivations it wants to push the server already has, the server responds with an array of nix store hashes that the server needs from the client
 3. `api/v1/cache/[tenant]/multipart-nar` - The cachix client hits this endpoint for every part it wants to upload, the server responds with an upload ID that the client has to provide in order to upload the derivation it wants
