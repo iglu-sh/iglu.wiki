@@ -83,6 +83,38 @@ Any caches that should be created during startup
 |`api_key_id`|`<string>`\|`generated`|If set to generated, will generate a new API Key on cache creation, if set to an actual API Key, that api key is connected to the cache on creation|
 |`ttl`|`<string>s`\|`<string>m`\|`<string>h`\|`<string>d`\|`<string>w`|Sets how long a derivation is valid in the cache, after that amount of time the derivation is considered to be "stale" and no longer server / removed on hit. The stale derivations get cleaned out on cache startup as well|
 
+### Example config
+```toml
+[database]
+database_type = 'sqlite'
+database_file_location = './out.db'
+
+[logger]
+logging_format = 'pretty'
+logging_prefix = 'cache'
+logging_prefix_color = 'magenta'
+log_level = 'debug'
+
+[server]
+hostname = 'http://127.0.0.1:3000' #Set this to your hostname
+hashing_secret = 'set this to something secure gawd damn' #This is the salt we are using to salt hashes in the DB, set this to something secure on your **initial** startup, changing this later will automatically make any API key unusuable
+
+[storage]
+storage_type = 'fs' #Only option for now, in the future we plan to also allow S3 compatible storage systems
+binary_storage_directory = '/tmp/iglu' #This may be an existing or not existing path 
+
+# Define your tenants here, or if you wish to use either the CLI or the Controller set this variable to true:
+[tenants]
+create_tenants_from_config = true 
+[[tenants.definitions]]
+github_username = "SirBerg" #Set to your Github Username, as far as we can tell this field is largely unused
+is_public = true #True adds an allow rule with CIDR 0.0.0.0/0 and priority 100 to your cache, setting to false does the opposite. You can change this later.
+name = 'default' #Needs to be a **unique** name of your cache, for example "personal"
+preferred_compression_method = 'zstd' #May either be xz or zstd
+priority = 1 #Sets the priority of this nix cache, this affects which cache gets asked first for a cache hit during nix build processes
+api_key_id = 'generated' #May be generated or an actual ID of a key (can be found by using the cli)
+ttl = '5w'
+```
 # Cachix
 ## General Cachix information
 We are developing a cachix-compliant cache, this means that we are aiming to make it possible that every user only needs to complete basic cachix setup to start using the cache (this also eliminates the need to develop a push-client).
