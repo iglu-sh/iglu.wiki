@@ -18,7 +18,7 @@ bun run cache::migrations
 All setup now, you should be good to start developing.
 
 ## General Dev Information
-The Cache is written in Typescript using Express.js, our Linter is Biome.js The files live in `/cache`
+The Cache is written in Typescript using Express.js, our Linter is Biome.js and the files live in `/cache`
 
 The project structure is as follows:
 - routes: All Routes served by Express.js
