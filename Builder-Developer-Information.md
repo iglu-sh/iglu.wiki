@@ -6,7 +6,7 @@ nix develop
 ```
 
 ## General Dev Information
-The Cache is written in Python using [FastAPI](https://fastapi.tiangolo.com/), our Linter is [Basedpyright](https://docs.basedpyright.com/latest/) and the files live in `/builder`.
+The Builder is written in Python using [FastAPI](https://fastapi.tiangolo.com/), our Linter is [Basedpyright](https://docs.basedpyright.com/latest/) and the files live in `/builder`.
 
 The project structure is as follows:
 - `main.py`: main program
