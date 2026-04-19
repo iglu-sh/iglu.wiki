@@ -27,6 +27,14 @@ The project structure is as follows:
 - index.ts: The entrypoint into the cache
 - startup.ts: Actions performed at startup of the cache, thins such as initial tenant creations etc. get handled here
 
+## Package Scripts
+We use these scripts from our package.json:
+- `cache::dev` - Start the cache in dev mode
+- `cache::migrations` - Runs the migrations required for the cache to function
+- `lint` - Lints all Typescript files in the entire project using biome
+- `fix` - Attempts to fix all Typescript files which are not in accordance with biome's linter rules
+- `format` - Formats all files according to biome rules
+
 ## Api (routes) Structure
 We follow these route structures:
 - `routes/[tenant]`: Every Route required for nix cache fetching, i.e every route the `nix build` processes use to fetch derivations live here
