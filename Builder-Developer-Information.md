@@ -16,7 +16,7 @@ The project structure is as follows:
 
 ## Api (routes) Structure
 We follow these route sturctures:
-- `api/v1/`: here are any REST-API and Websocket endpoints
+- `/api/v1/*`: here are any REST-API and Websocket endpoints
 - `/`: this is a small welcome page with a simple test interface
 - `/docs`: from [FastAPI](https://fastapi.tiangolo.com/) generated api documentation
 
