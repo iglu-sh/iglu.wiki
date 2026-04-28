@@ -2,17 +2,33 @@
 To start developing, clone the repo and run nix develop to install all python requirements:
 ```bash
 git clone https://iglu-sh/iglu
+cd iglu/builder/src
 nix develop
+```
+
+For developing, we are usually setting `dev_mode` on in the `config.toml`:
+```bash
+echo <<EOF
+[server]
+dev_mode = true
+EOF > config.toml
+```
+
+To start the builder:
+```bash
+python -m iglu_builder
 ```
 
 ## General Dev Information
 The Builder is written in Python using [FastAPI](https://fastapi.tiangolo.com/), our Linter is [Basedpyright](https://docs.basedpyright.com/latest/) and the files live in `/builder`.
 
 The project structure is as follows:
-- `main.py`: main program
-- `static`: all static pages live here
-- `app`: in this directory are all needed components 
-- `templates`: all needed jinja2 templates will go here
+- `config.toml.example`: Example `config.toml`
+- `pyproject.toml`: PyProject file, which is needed to build the application
+- `/src/iglu_builder/*.py`: Classes and components that actually do something
+- `/src/iglu_builder/static`: All static pages live here
+- `/src/iglu_builder/types/*.py`: Types that do not much, except being types (sometimes with default values) 
+- `/src/iglu_builder/templates/*.j2`: All needed jinja2 templates will go here
 
 ## Api (routes) Structure
 We follow these route sturctures:
