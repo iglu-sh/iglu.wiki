@@ -32,11 +32,8 @@ To start a build process you have to follow this short manual:
 |Key|Values|Description|
 |-|-|-|
 |`command`|`<list<string>>`|Command to execute seperated as list. This command hast to start with `nix` or `nix-build`|
-|`cwd`|`<string>`|Optional parameter to set a working directory, default is `/tmp/iglu_builder`|
-|`repo.clone`|`<boolean>`|Whenever to clone a given git repository|
 |`repo.url`|`<string>`|Url of the git repository|
 |`repo.branch`|`<string>`|Optional parameter to select a specific branch, if not set the default branch will be cloned|
-|`cache.push`|`<boolean>`|Whenever to push the build derivation|
 |`cache.url`|`<string>`|Url of the cachix compatible cache|
 |`cache.auth_token`|`<string>`|The authtoken of the cachix compatible cache|
 |`cache.signing_key`|`<string>`|The signingkey which is used to sign every derivation|
@@ -45,14 +42,11 @@ To start a build process you have to follow this short manual:
 ```json
 {
     "command": ["nix", "build", ".#nixosConfigurations.SYSTEM.config.system.build.toplevel"],
-    "cwd": "/my/path/to/the/repo",
     "repo": {
-        "clone": true,
         "url": "https://github.com/your/repo",
         "branch": "my-branch"
     },
     "cache": {
-        "push": true,
         "url": "https://cache.example.com/cache",
         "auth_token": "your_super_secret_token",
         "signing_key": "your_super_secret_signing_key"
