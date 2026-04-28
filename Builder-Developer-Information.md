@@ -20,6 +20,35 @@ We follow these route sturctures:
 - `/`: this is a small welcome page with a simple test interface
 - `/docs`: from [FastAPI](https://fastapi.tiangolo.com/) generated api documentation
 
+## Configuration Parameters
+The iglu builder configuration is written in TOML.
+This is what the different parameters actually do:
+
+### [builder]
+|Key|Values|Default|Description|
+|-|-|-|-|
+|`work_dir`|`<path>`|`/tmp/iglu_builder`|Path where are the jobs get executed|
+|`allowed_commands`|`<list<strings>>`|`["nix", "nix-build"]`|Defines which commands can be executed by a build job|
+
+### [server]
+|Key|Values|Default|Description|
+|-|-|-|-|
+|`dev_mode`|`<bool>`|`false`|If `true` the webserver refreshes after file change|
+|`port`|`<int>`|`8000`|The port on which the server is listening|
+|`host`|`<string>`|`0.0.0.0`|The host on which the server is listening|
+
+### Example config
+```toml
+[builder]
+work_dir = "/tmp/iglu_builder"
+allowed_commands = ["nix", "nix-build"]
+
+[server]
+port = 8000
+host = "localhost"
+dev_mode = true
+```
+
 ## Starting a build process
 To start a build process you have to follow this short manual:
 1. start developing mode: `cd builder` `fastapi dev`
@@ -27,7 +56,7 @@ To start a build process you have to follow this short manual:
 3. send a builder config via this websocket
 4. wait until your build has fnished
 
-## Builder-Config schema
+## Builder-Job schema
 
 |Key|Values|Description|
 |-|-|-|
@@ -38,7 +67,7 @@ To start a build process you have to follow this short manual:
 |`cache.auth_token`|`<string>`|The authtoken of the cachix compatible cache|
 |`cache.signing_key`|`<string>`|The signingkey which is used to sign every derivation|
 
-### Example config
+### Example job
 ```json
 {
     "command": ["nix", "build", ".#nixosConfigurations.SYSTEM.config.system.build.toplevel"],
