@@ -16,7 +16,7 @@ EOF > config.toml
 
 To start the builder:
 ```bash
-python -m iglu_builder
+IGLU_BUILDER_CONFIG=/path/to/config.toml python -m iglu_builder
 ```
 
 ## General Dev Information
@@ -45,6 +45,15 @@ This is what the different parameters actually do:
 |-|-|-|-|
 |`work_dir`|`<path>`|`/tmp/iglu_builder`|Path where are the jobs get executed|
 |`allowed_commands`|`<list<strings>>`|`["nix", "nix-build"]`|Defines which commands can be executed by a build job|
+
+### [builder.cache]
+This section is completely **optional**. If this is set every job **without** a provided cache config will use this config.
+If a config is provided by the job it will override this one here.
+|Key|Values|Default|Description|
+|-|-|-|-|
+|`signing_key`|`<string>`|``|The signingkey which is used to sign every derivation|
+|`url`|`<string>`|``|Url of the cachix compatible cache|
+|`auth_token`|`<string>`|``|The authtoken of the cachix compatible cache|
 
 ### [server]
 |Key|Values|Default|Description|
