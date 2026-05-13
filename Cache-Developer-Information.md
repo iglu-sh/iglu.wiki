@@ -50,7 +50,11 @@ Configuration values referring to the database only
 |---|------|-----------|
 |`database_type`|`sqlite`|Sets the type of the database to use. At the moment it only supports `sqlite` but we plan to support `postgres` and `surrealdb` at some point before v1.0.0|
 |`database_file_location`|`<path>`|Required if database_type = sqlite, sets the path of the database file|
-
+|`user`|`username`|Used for DB Authentication, Required if your database_type is not set to sqlite|
+|`password`|`password`|Used for DB Authentication, Required if your database_type is not set to sqlite|
+|`host`|`hostname_of_db`|Used for DB Authentication, Required if your database_type is not set to sqlite|
+|`port`|`<number>`|Used for DB Authentication, Required if your database_type is not set to sqlite|
+|`database_name`|`string` (default `iglu`)|Used for DB Authentication, Required if your database_type is not set to sqlite|
 ### [logger]
 Configuration values referring to the logger only
 |Key|Values|Description|
