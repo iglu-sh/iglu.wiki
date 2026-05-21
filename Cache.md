@@ -25,7 +25,6 @@ services:
       - POSTGRES_DB=iglu
 ``` 
 You'll also need to configure your cache. This is done through a `config.toml`.
-You can copy the example.config.toml from here: <insert link>
 For your reference here are all the config keys with all possible values:
 ```toml
 [database]
