@@ -1,6 +1,3 @@
-# Welcome to the iglu wiki!
----
-
 # What is Iglu?
 Iglu is a next generation nix cache and automation suite.
 Its core components are:
