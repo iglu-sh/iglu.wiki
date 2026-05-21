@@ -10,6 +10,8 @@ Then run nix develop:
 ```bash
 nix develop
 ```
+This will setup all needed packages (python, bun, ...) and the pre-commit hooks, which will be executed at PR anyway. We will **NOT** merge any PR that does not pass them!
+
 The project structure is as follows: 
 - builder: The Iglu Builder part of the project, for in-depth developer information go to: https://github.com/iglu-sh/iglu/wiki/Builder-Developer-Information
 - cache: The Caching part of the project, for in-depth developer information go to: https://github.com/iglu-sh/iglu/wiki/Cache-Developer-Information
