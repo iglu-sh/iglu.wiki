@@ -1,16 +1,41 @@
 ## Getting Started
 
-To get started using the Iglu cache, go ahead and download the docker. Here's a sample docker compose:
+To get started using the Iglu cache, go ahead and download the docker. Here's a sample docker compose made for the following `config.toml`:
 ```yaml
-todo
+---
+services:
+  iglu:
+    image: ghcr.io/iglu-sh/iglu-cache:latest
+    volumes:
+      - /path/to/binarys:/tmp/iglu
+      - /path/to/config.toml:/config/config.toml
+    ports:
+      - 80:80
+    environment:
+      - IGLU_CACHE_CONF=/config
+
+  # Optional if you use postgres as database backend
+  postgres:
+    image: postgres:18
+    volumes:
+      - /path/to/db/files:/var/lib/postgresql
+    environment:
+      - POSTGRES_USER=iglu
+      - POSTGRES_PASSWORD=iglu
+      - POSTGRES_DB=iglu
 ``` 
 You'll also need to configure your cache. This is done through a `config.toml`.
 You can copy the example.config.toml from here: <insert link>
 For your reference here are all the config keys with all possible values:
 ```toml
 [database]
-database_type = 'sqlite' # or 'postgres'
+database_type = 'postgres' # or 'sqlite'
 database_file_location = './out.db' #Required if database_type is set to sqlite, should be a persistent file that you have on a volume or mount in your container
+user = 'iglu'
+password = 'iglu'
+host = 'postgres'
+port = 5432
+database_name = 'iglu'
 
 [server]
 hostname = 'https://example.com' # The base url of your server
