@@ -69,7 +69,8 @@ General Server configuration, anything that's not hyper specific can go here
 |Key|Values|Description|
 |---|------|-----------|
 |`hostname`|`<url>`| The base url of the cache |
-|`hashing_secret`|`<an_string>`| This is the secret used to hash api keys in the database |
+|`hashing_secret`|`<a_string>`| This is the secret used to hash api keys in the database |
+|`enable_rest`|`<boolean>`| Wether to enable the Iglu Rest API | 
 
 ### [storage]
 Config values referring to storage and how derivations are stored
@@ -147,3 +148,39 @@ All of these routes need to be responding correctly. The flow in which the cachi
 4. `api/v1/cache/[tenant]/multipart-nar/[uid]` - The cachix client provides the server with the Md5 hash of the part it wants to upload, the server responds with an URL that the cachix client should push to
 5. `api/v1/iglu/upload/[tenant]/[uid]` - The cachix client pushes the raw binary to the server, the server responds 200 once it has successfully stored the binary
 6. `api/v1/cache/[tenant]/multipart-nar/[uid]/complete` - Once all the parts are received by the server, the cachix client calls this URL to complete the transfer. It also provides the server with meta information about the derivation it just stored and a filehash
+
+# Using the Iglu Rest API
+Iglu provides a developer facing API to interact with Iglu Cache Functions. These routes are hosted under `/api/vX/iglu/rest` and have a standardized response schema across all of them to make developing with the easier.  
+Iglu will respond under all of these routes according to this type:
+```json
+{
+  "status": 100,
+  "status_message": "Some String",
+  "is_error": false,
+  "timestamp": 1779465906,
+  "data": {
+    "arbitrary": "data"  
+  }
+}
+```
+Some notes here: 
+- "status" will match the http status code that you will get back from iglu, however status_message is arbitrary (not the standard http response code name, i.e 200 will not always be "Success" in status_message)
+- "timestamp" is the Unix Epoch Timestamp when the response was generated, in milliseconds
+- "is_error" is pretty self explanatory
+- "data" is arbitrary, which means this is the actual content payload you want to process
+
+Now we can narrow this down further, for example **every** error you will ever get from iglu will look like this (yes even the error_details although there may be some errors where you may wish for a better description, should you encounter an error and you do not get the amount of info you want from it, just open an issue and we'll look into it :)):
+```json
+{
+  "status": 4XX or 5XX,
+  "status_message": "Some String",
+  "is_error": true,
+  "timestamp": 1779465906,
+  "data": {
+    "error_details": "Some details about the error you encountered and maybe tips on how to fix them."
+  }
+}
+```
+
+## Routes
+For routes, please see the OpenAPI Docs.
