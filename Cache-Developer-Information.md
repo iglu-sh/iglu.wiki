@@ -182,5 +182,8 @@ Now we can narrow this down further, for example **every** error you will ever g
 }
 ```
 
+## Authentication
+Every request needs to provide an `authorization` header in the Bearer format (meaning for example: `Authorization`: `Bearer <your_token>`). This token is the same as you would use to push to the Client, for that you may want to take a look at the Installation Section of the docs. 
+
 ## Routes
 For routes, please see the OpenAPI Docs.
