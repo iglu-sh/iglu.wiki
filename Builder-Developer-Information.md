@@ -85,7 +85,9 @@ To start a build process you have to follow this short manual:
 
 |Key|Values|Description|
 |-|-|-|
-|`command`|`<list<string>>`|Command to execute seperated as list. This command hast to start with `nix` or `nix-build`|
+|`command`|`<list<string>>`|Command to execute seperated as list. This command hast to start with `nix` or `nix-build` (not compatible with `all_systems` and `all_packages`)|
+|`all_systems`|`<bool>`|Build all packages of a flake (not compatible with `command` and `all_packages`)|
+|`all_packages`|`<bool>`|Build all systems of a flake (not compatible with `command` and `all_systems`)|
 |`repo.url`|`<string>`|Url of the git repository|
 |`repo.branch`|`<string>`|Optional parameter to select a specific branch, if not set the default branch will be cloned|
 |`cache.url`|`<string>`|Url of the cachix compatible cache|
