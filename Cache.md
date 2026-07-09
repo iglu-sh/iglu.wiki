@@ -1,6 +1,7 @@
 ## Getting Started
 Setting up Iglu is pretty easy: First, go to our examples and download any docker-compose.yml you think fits your situation best. The examples are located here: https://github.com/iglu-sh/iglu/tree/main/docs/templates/cache
-
+## Configuration Values
+Iglu offers a wide variety of configuration parameters to make it possible for you to customize iglu to your liking. For a comprehensive list of **all** configuration parameters you should go here: https://github.com/iglu-sh/iglu/wiki/Cache-Developer-Information#configuration-parameters
 ## Deployments
 As we are a cache that aims to provide a fully cachix compatible API, we've also implemented the cachix deploy features. 
 For the best documentation on how all of the cachix deploy features work, you should probably go and checkout the cachix documentation, which is hosted [here](https://docs.cachix.org/deploy/) 
