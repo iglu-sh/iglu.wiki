@@ -71,20 +71,34 @@ General Server configuration, anything that's not hyper specific can go here
 |`hostname`|`<url>`| The base url of the cache |
 |`hashing_secret`|`<a_string>`| This is the secret used to hash api keys in the database |
 |`enable_rest`|`<boolean>`| Wether to enable the Iglu Rest API | 
+|`enable_info`|`<boolean>`| Wether to enable an info overview page for your tenants, you can access this page by going to `<your_hostname>/<your_tenant_name>` in your browser|
 
 ### [storage]
 Config values referring to storage and how derivations are stored
 |Key|Values|Description|
 |---|------|-----------|
-|`storage_type`|`fs`|Only supports filesystem at the moment, we plan to also support `s3` at some point, however no one currently contributing to the project has ever developed for `s3` so don't plan on it being implemented quickly|
-|`binary_storage_directory`|`<string>`| The directory where iglu should store binaries, required if storage_type = fs
+|`storage_type`|`fs | s3` | Sets the Storage type: fs for filesystem storage, s3 for S3 storage backends |
+|`binary_storage_directory`|`<string>`| The directory where iglu should store binaries, required if storage_type = fs |
+#### [storage.s3]
+Optional S3 config, required if storage_type = `s3`
+|Key|Values|Description|
+|---|------|-----------|
+|`endpoint`|`<string>`| Sets the Endpoint of your S3 storage solution. IMPORTANT: This needs to be accessible by both the cachix client and any nix clients trying to pull from your cache |
+|`access_key_id`|`<string>`| The ID of the access key you want to use |
+|`secret_access_key`|`<string>`| The access key secret you want to use |
+|`bucket`|`<string>`| The bucket you want to use |
+| `region`|`<string (AWS Region String)>`| The Region in which your bucket is located | 
+|`forcePathStyle`|`<boolean>`| OPTIONAL, default `true`. Sets the forcePathStyle option while connecting to S3. If you are unsure what this does, do not set or change this value|
+|`request_checksum_calculation`|`WHEN_SUPPORTED \| WHEN_REQUIRED`| OPTIONAL, default `WHEN_REQUIRED`. Sets the requestChecksumCalculation option while connecting to S3. If you are unsure what this does, do not set or change this value|
+|`request_checksum_validation`|`WHEN_SUPPORTED \| WHEN_REQUIRED`| OPTIONAL, default `WHEN_REQUIRED`. Sets the responseChecksumValidation option while connecting to S3. If you are unsure what this does, do not set or change this value|
+
 
 ### [tenants]
 |Key|Values|Description|
 |---|------|-----------|
 |`create_tenants_from_config`|`<boolean>`|Wether or not iglu should create tenants from the config file, if this is set to true, any tenants defined under tenants.definitions will get created or overriden during startup| 
 
-### [tenants.definitions]
+#### [tenants.definitions]
 Any caches that should be created during startup
 |Key|Values|Description|
 |---|------|-----------|
@@ -96,7 +110,23 @@ Any caches that should be created during startup
 |`api_key_id`|`<string>`\|`generated`|If set to generated, will generate a new API Key on cache creation, if set to an actual API Key, that api key is connected to the cache on creation|
 |`ttl`|`<string>s`\|`<string>m`\|`<string>h`\|`<string>d`\|`<string>w`|Sets how long a derivation is valid in the cache, after that amount of time the derivation is considered to be "stale" and no longer server / removed on hit. The stale derivations get cleaned out on cache startup as well|
 
-### Example config
+### [deployments]
+Configuration values for the cachix deploy feature. For more information on cachix deploy, go to the official cachix documentation: https://docs.cachix.org/deploy/
+|Key|Values|Description|
+|---|------|-----------|
+|`create_deployments_from_config`|`<boolean>`|Wether you want to define deployment keys from your config.toml or later via the cli|
+|`enable_deployments`|`<boolean>`|Wether you want to enable the deployment feature or not|
+
+#### [deployments.definitions]
+Any deployment keys you want to define.
+|Key|Values|Description|
+|---|------|-----------|
+|`name`|`<string>`|A name for the deployment key|
+|`type`|`agent \| activate`| The type of key you are creating, for more information on this and which keys you need, please go to the official cachix docs|
+|`expires_at`|`<string \| -1>`| The expiry of the Key you are defining, set to "-1" (as a string) to disable key expiry|
+|`tenant_name`|`<string>`| The tenant you are attaching this key to, must mach the tenant name exactly (case sensitive!)|
+
+## Example config
 ```toml
 [database]
 database_type = 'sqlite'
