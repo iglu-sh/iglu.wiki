@@ -77,7 +77,7 @@ General Server configuration, anything that's not hyper specific can go here
 Config values referring to storage and how derivations are stored
 |Key|Values|Description|
 |---|------|-----------|
-|`storage_type`|`fs | s3` | Sets the Storage type: fs for filesystem storage, s3 for S3 storage backends |
+|`storage_type`|`fs \| s3` | Sets the Storage type: fs for filesystem storage, s3 for S3 storage backends |
 |`binary_storage_directory`|`<string>`| The directory where iglu should store binaries, required if storage_type = fs |
 #### [storage.s3]
 Optional S3 config, required if storage_type = `s3`
