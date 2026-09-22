@@ -70,6 +70,7 @@ General Server configuration, anything that's not hyper specific can go here
 |---|------|-----------|
 |`hostname`|`<url>`| The base url of the cache |
 |`hashing_secret`|`<a_string>`| This is the secret used to hash api keys in the database |
+|`hashing_secret_file`|`<a_string>`| This the path to a file containing the secret used to hash api keys in the database |
 |`enable_rest`|`<boolean>`| Wether to enable the Iglu Rest API | 
 |`enable_info`|`<boolean>`| Wether to enable an info overview page for your tenants, you can access this page by going to `<your_hostname>/<your_tenant_name>` in your browser|
 
