@@ -1,5 +1,55 @@
 ## Getting Started
-Setting up Iglu is pretty easy: First, go to our examples and download any docker-compose.yml you think fits your situation best. The examples are located here: https://github.com/iglu-sh/iglu/tree/main/docs/templates/cache
+Setting up Iglu is pretty easy. You can choose the container or the nixos module.
+### Container
+First, go to our examples and download any docker-compose.yml you think fits your situation best. The examples are located here: https://github.com/iglu-sh/iglu/tree/main/docs/templates/cache
+### NixOS Module
+The first step is importing the flake into your `flake.nix`:
+```nix
+{
+  inputs = {
+  ...
+    iglu.url = "github:iglu-sh/iglu";
+  ...
+  };
+
+  outputs = {nixpkgs, auto-cpufreq, ...} @ inputs: {
+    nixosConfigurations.HOSTNAME = nixpkgs.lib.nixosSystem {
+      specialArgs = { inherit inputs; };
+        modules = [
+          ./configuration.nix
+          auto-cpufreq.nixosModules.default
+        ];
+      };
+    }; 
+  };
+};
+```
+
+Then you can simple configure your iglu cache like this:
+```nix
+services.iglu-cache = {
+  enable = true;
+  database = {
+    type = "postgres";
+    createLocally = true;
+  };
+  settings = {
+    server = {
+      hostname = "https://iglu.yourdomain.com";
+      port = 8080;
+      hashing_secret_file = config.sops.secrets."services/iglu/hashing_secret".path;
+    };
+    tenants.definitions = [
+      {
+        name = "default";
+        github_username = "iglu-sh";
+        is_public = true;
+      }
+    ];
+  };
+};
+```
+
 ## Configuration Values
 Iglu offers a wide variety of configuration parameters to make it possible for you to customize iglu to your liking. For a comprehensive list of **all** configuration parameters you should go here: https://github.com/iglu-sh/iglu/wiki/Cache-Developer-Information#configuration-parameters
 ## Deployments
